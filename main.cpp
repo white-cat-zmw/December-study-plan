@@ -13,7 +13,7 @@ int main()
 	int count = 0;
 	while (1)
 	{
-		/*if(_kbhit())
+		if(_kbhit())
 		{
 			KEY = _getch();
 			if (KEY == 'Q' || KEY == 'q')
@@ -29,12 +29,10 @@ int main()
 		{
 			std::cout << count << std::endl;
 			count++;
-		}*/
-
-
-		if (GetAsyncKeyState('Q') & 0x8000) {
-			break; // 按了 Q 键，直接退出
 		}
+
+
+		
 		Sleep(200);
 	}
 }
