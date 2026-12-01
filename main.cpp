@@ -39,7 +39,7 @@ int main()
 		//std::cout << "宽 ： " << Screen_w << "高 ： " << Screen_h << std::endl;
 		SetPos(s.Snake_X, s.Snake_y);//设置光标坐标
 		
-		std::cout << 'O' << std::endl;
+		std::cout << 'O';
 
 
 		
