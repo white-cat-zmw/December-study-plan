@@ -3,5 +3,5 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
-  <Project Path="Snake Game.vcxproj" />
+  <Project Path="Snake Game.vcxproj" Id="41069b00-6d98-470a-b41d-3ff6d287efb6" />
 </Solution>
