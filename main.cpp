@@ -12,14 +12,16 @@ int main()
 	Snake s;
 	std::cout << "按 Q 退出" << std::endl;
 	char KEY;
-	int count = 0;
+	int count = 0;//分数
 
 	int Screen_w = 20;
 	int Screen_h = 20;
 	GetConsoleSize(Screen_w, Screen_h);//获取屏幕宽 高
 
-	Coordinate food(20, 20);//食物位置
+	Food f;
+	f.SpawnFood(Screen_w, Screen_h, s.body);
 
+	
 
 	while (1)
 	{
@@ -36,24 +38,33 @@ int main()
 				UseKey(KEY, s.Dir);//更改蛇方向	
 			}
 		}
-		bool live = true;
-		live = s.Snake_Move(Screen_w, Screen_h,food.x,food.y);//蛇移动
-		//std::cout << "X坐标 ： " << s.Snake_X << "Y坐标 ： " << s.Snake_y << std::endl;
 		
-		//std::cout << "宽 ： " << Screen_w << "高 ： " << Screen_h << std::endl;
-		if (!live)
+		int state = 1;
+		state = s.Snake_Move(Screen_w, Screen_h,f.coor.x,f.coor.y);//蛇移动
+		
+		if (state==0)
 		{
 			system("cls");
 			std::cout << "YOU DEAD";
 			break;
 		}
-
-		SetPos(food.x,food.y);//设置光标坐标
-		std::cout << "*";
-
-		for(int i=0;i<s.body.size();i++)
+		else if (state == 1)
 		{
-			SetPos(s.body[i].x, s.body[i].y);//设置光标坐标
+			
+		}
+		else if (state == 2)
+		{
+			count++;
+			f.SpawnFood(Screen_w, Screen_h, s.body);
+		}
+
+		SetPos(f.coor.x,f.coor.y);//画食物
+		std::cout << "*";
+		
+
+		for(int i=0;i<s.body.size();i++)//画蛇
+		{
+			SetPos(s.body[i].x, s.body[i].y);
 			if(i==0)
 			{
 				std::cout << "O";
@@ -62,8 +73,11 @@ int main()
 			{
 				std::cout << 'o';
 			}
-
 		}
+
+		SetPos(0, 0);//得分UI
+		std::cout << "COUNT IS " << count;
+		
 
 
 		

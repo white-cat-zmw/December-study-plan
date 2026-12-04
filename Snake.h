@@ -1,13 +1,8 @@
 #pragma once
 #include"Dirction.h"
-
+#include "Coordinate.h"
 #include<deque>
 
-struct Coordinate
-{
-	int x;
-	int y;
-};
 
 class Snake
 {
@@ -19,7 +14,7 @@ private:
 	bool IsEatFood(int food_x, int food_y, int head_x, int head_y);
 public:
 	Snake();
-	bool Snake_Move(int Map_Width, int Map_Height, int food_x, int food_y);
+	int Snake_Move(int Map_Width, int Map_Height, int food_x, int food_y);
 };
 
 

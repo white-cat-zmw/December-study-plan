@@ -36,7 +36,8 @@ bool Snake:: IsEatFood(int food_x, int food_y, int head_x, int head_y)
 
 //蛇移动函数
 //width: 地图的宽 height：地图的高
-bool Snake::Snake_Move(int Map_Width, int Map_Height,int food_x,int food_y)
+//蛇死了 return 0  蛇正常移动 return 1    蛇吃食物 return 2
+int Snake::Snake_Move(int Map_Width, int Map_Height,int food_x,int food_y)
 {
 	Coordinate c;
 	c.y = body.front().y;
@@ -74,15 +75,15 @@ bool Snake::Snake_Move(int Map_Width, int Map_Height,int food_x,int food_y)
 			c.x = 0;
 		}
 	}
-	if (IsHitSelf(c.x,c.y)) { return false; }
+	if (IsHitSelf(c.x,c.y)) { return 0; }
 	if (IsEatFood(food_x, food_y,c.x,c.y))
 	{
 		body.push_front(c);
-		return true;
+		return 2;
 	}
 	body.push_front(c);
 	body.pop_back();
 
-	return true;
+	return 1;
 }
 
