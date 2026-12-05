@@ -143,6 +143,7 @@
     <ClCompile Include="Coordinate.h" />
     <ClCompile Include="Food.cpp" />
     <ClCompile Include="Food.h" />
+    <ClCompile Include="Game.cpp" />
     <ClCompile Include="Input.cpp" />
     <ClCompile Include="main.cpp" />
     <ClCompile Include="Snake.cpp" />
@@ -150,6 +151,7 @@
   <ItemGroup>
     <ClInclude Include="Console.h" />
     <ClInclude Include="Dirction.h" />
+    <ClInclude Include="Game.h" />
     <ClInclude Include="Head.h" />
     <ClInclude Include="Input.h" />
     <ClInclude Include="Snake.h" />
